@@ -1,42 +1,46 @@
-# Snowfall onset at Astana airport
+# Snowfall onset at Astana Airport
 
-Can a dry weather report at Astana International Airport tell us whether snow will be falling there half an hour later? This benchmark compares five ways to answer that question using archived UACC airport observations. Two models also use measurements from the nearby Saryarka station.
+At 20:00 on 15 December 2025, Astana Airport reported dry weather. Half an hour later it reported falling snow. Boosted trees using observations from the airport and the nearby Saryarka station put the chance of snow at 33%, enough to trigger an alert. Logistic regression using the airport alone put it at 9% and issued no alert.
 
-## Try one forecast
-
-From the repository root, run this with Python 3.12. It checks the scores for the entire holdout and prints one archived forecast, using only the standard library.
+I tested five models on eight winters of weather reports to see how often they could catch a change like that. You can replay the December forecast and check the scores for the entire final winter with one command. It runs offline with Python 3.12 and the standard library.
 
 ```bash
 python3.12 tools/verify_results.py --issue 2025-12-15T20:00:00+05:00
 ```
 
-At 20:00 Astana time on December 15, 2025, the boosted trees using both stations estimated a 33.43% chance of snow, above their 27.72% alert threshold. Airport-only logistic regression put it at 8.78%, below its 31.60% threshold. The 20:30 airport report recorded falling snow.
+## The final winter
 
-## What happened in the final winter?
+That December forecast was one of the few onsets the two-station trees caught. It had caught the most onsets within the false-alert budget in the two previous winters. In 2025/26 it raised 40 alerts, and snow followed nine of them. Airport-only logistic regression caught 14 onsets and raised 23 false alerts. The two models caught just two of the same onsets.
 
-Of 7,248 scheduled half-hours in 2025/26, 5,145 met the scoring rules. Snow onset occurred in 165 of those cases (3.2%). The boosted trees using both stations won on validation and caught 9 of the 165 holdout onsets. Airport-only logistic regression caught 14 (8.5%) with 23 false alerts. Airport-only boosted trees had the best average precision, which measures how well the forecast scores rank snow onsets across thresholds. [Coverage by winter](astana_winter/results/Astana_Winter_Coverage.csv)
+![Snowfall onsets at Astana Airport by month in 2025/26. Of 165 dry-to-snow transitions, both models caught 2, airport-only logistic regression alone caught 12, boosted trees using both stations alone caught 7, and both missed 144.](docs/figures/holdout.png)
 
-| Candidate | Hits | Misses | False alerts | Average precision |
+December had 60 observed onsets. Both models missed 47 of them. A single storm can produce several dry-to-snow transitions, so these counts describe changes between successive airport reports.
+
+| Model | Onsets caught | Onsets missed | False alerts | Average precision |
 | --- | ---: | ---: | ---: | ---: |
-| Monthly onset frequency | 0 | 165 | 0 | 0.029 |
-| Logistic regression, airport | 14 | 151 | 23 | 0.202 |
-| Boosted trees, airport | 13 | 152 | 25 | 0.209 |
-| Logistic regression, airport and city | 13 | 152 | 28 | 0.192 |
-| Boosted trees, airport and city | 9 | 156 | 31 | 0.189 |
+| Monthly snowfall frequency | 0 | 165 | 0 | 0.029 |
+| Logistic regression · airport | 14 | 151 | 23 | 0.202 |
+| Boosted trees · airport | 13 | 152 | 25 | 0.209 |
+| Logistic regression · airport and city | 13 | 152 | 28 | 0.192 |
+| Boosted trees · airport and city | 9 | 156 | 31 | 0.189 |
 
-![Monthly observed snow onsets, hits and false alerts in the 2025/26 holdout winter](docs/figures/holdout.png)
+The alert counts use each model’s fixed threshold. Average precision measures how well the model ranked onsets across thresholds. Airport-only trees ranked them best in this winter. [Full holdout results](astana_winter/results/test.json) · [Paired city-station comparison](astana_winter/results/paired_city_diagnostics.json)
 
-## How the benchmark works
+## What counted as an onset
 
-An eligible case starts with a UACC report showing no falling precipitation. The label is positive if the airport reports pure falling snow or snow grains exactly 30 minutes later. A dry or rain-only endpoint counts as negative. A missing endpoint, mixed precipitation or an ambiguous weather code leaves the case unscored. The reports leave the exact onset time between those moments unknown.
+Each case starts with a dry report at the airport (UACC). If the report exactly 30 minutes later records pure falling snow or snow grains, that is an onset. A dry or rain-only endpoint counts as a negative. A missing, ambiguous or mixed-precipitation endpoint is excluded.
 
-Each winter runs from November through March. We trained on 2018/19–2022/23, chose alert thresholds on 2023/24–2024/25, and held out 2025/26. The validation rule favored the most hits within a budget of two false alerts per calendar week. We fixed the thresholds before scoring the holdout. The city station contributed reports up to three hours old. The archives record observation times, so the time available to act on a forecast is unknown.
+Of 7,248 scheduled half-hours in the final winter, 5,203 started with a dry report. Of those, 58 lacked a usable endpoint, leaving **5,145 scored cases and 165 onsets**. The archive tells us when the weather was observed. It cannot tell us exactly when snow began between reports or when a forecaster could have received each input. [Coverage by winter](astana_winter/results/Astana_Winter_Coverage.csv)
 
-[Study design](astana_winter/protocol/frozen_design.json) · [Validation results](astana_winter/results/validation.json) · [Holdout results](astana_winter/results/test.json) · [Paired city-station comparison](astana_winter/results/paired_city_diagnostics.json)
+## How I ran the comparison
 
-## Run the tests or rebuild from source
+I trained on five winters (2018/19–2022/23), chose alert thresholds on the next two (2023/24–2024/25), then scored the last winter (2025/26). Each winter runs from November through March. On validation, I chose thresholds that caught the most onsets while averaging at most two false alerts per calendar week. I froze the models and thresholds before evaluating the final winter. [Frozen study design](astana_winter/protocol/frozen_design.json) · [Validation results](astana_winter/results/validation.json)
 
-To run the benchmark tests, install the pinned scientific Python packages in a virtual environment.
+Airport observations came from the Iowa Environmental Mesonet. For the two models that also used Saryarka, the latest city report could be up to three hours old. NOAA Global Hourly supplied the city data for training and validation, and Ogimet supplied it for the final winter. The source manifests document the change and the coverage of each archive. [Airport manifest](astana_winter/data/airport_manifest.json) · [City manifest](astana_winter/data/city_manifest.json)
+
+## Run it yourself
+
+To run the benchmark tests, install the pinned packages in a Python 3.12 environment.
 
 ```bash
 python3.12 -m venv .venv
@@ -45,7 +49,12 @@ python -m pip install -r astana_winter/requirements.txt
 python -m unittest discover -s astana_winter/tests -v
 ```
 
-For a full rebuild, run the following in that environment. A temporary copy keeps the published results available for comparison. Archive requests need network access and upstream records may have been revised.
+The figure is drawn from the archived predictions. To regenerate it, install Matplotlib in the same environment and run `python tools/plot_holdout.py`.
+
+<details>
+<summary>Rebuild from the source archives</summary>
+
+Run these commands from the repository root in the same environment. The copy gives the rebuild its own directory. Archive requests need network access, and upstream records can change.
 
 ```bash
 rebuild=$(mktemp -d)
@@ -61,6 +70,6 @@ python scripts/paired_diagnostics.py
 python scripts/audit.py --include-test
 ```
 
-Airport observations came from the Iowa Environmental Mesonet. NOAA Global Hourly supplied Saryarka reports for development, and Ogimet supplied them for the holdout. This archive change matters when interpreting city feature availability. The source manifests record station selection and coverage.
+[Iowa Environmental Mesonet](https://mesonet.agron.iastate.edu/request/download.phtml?network=KZ__ASOS) · [NOAA Global Hourly](https://www.ncei.noaa.gov/products/land-based-station/integrated-surface-database) · [Ogimet SYNOP archive](https://www.ogimet.com/getsynop_help.phtml.en)
 
-[Airport manifest](astana_winter/data/airport_manifest.json) · [City manifest](astana_winter/data/city_manifest.json) · [Iowa Environmental Mesonet](https://mesonet.agron.iastate.edu/request/download.phtml?network=KZ__ASOS) · [NOAA Global Hourly](https://www.ncei.noaa.gov/products/land-based-station/integrated-surface-database) · [Ogimet SYNOP archive](https://www.ogimet.com/getsynop_help.phtml.en)
+</details>
