@@ -1,0 +1,22 @@
+__pycache__/
+*.py[cod]
+.venv/
+.cache/
+.env
+.env.*
+.DS_Store
+
+# Per-run observations, state and operational reports stay outside the release.
+*.sqlite
+*.sqlite-*
+*.db
+*.db-*
+live_*/
+Astana_Live_Scorecard.md
+Astana_Deadline_Comparison.md
+
+# Source archives and feature panels are obtained from the upstream providers.
+astana_winter/data/*.csv.gz
+Astana_Shadow_Runner.zip
+Astana_Deadline_Runner.zip
+Astana_Snowfall_Benchmark.zip
