@@ -2,9 +2,19 @@
 
 Can a dry weather report at Astana International Airport tell us whether snow will be falling there half an hour later? This benchmark compares five ways to answer that question using archived UACC airport observations. Two models also use measurements from the nearby Saryarka station.
 
+## Try one forecast
+
+From the repository root, run this with Python 3.12. It checks the scores for the entire holdout and prints one archived forecast, using only the standard library.
+
+```bash
+python3.12 tools/verify_results.py --issue 2025-12-15T20:00:00+05:00
+```
+
+At 20:00 Astana time on December 15, 2025, the boosted trees using both stations estimated a 33.43% chance of snow, above their 27.72% alert threshold. Airport-only logistic regression put it at 8.78%, below its 31.60% threshold. The 20:30 airport report recorded falling snow.
+
 ## What happened in the final winter?
 
-The 2025/26 holdout contained 5,145 eligible half-hours and 165 observed snow onsets. The airport and city boosted trees performed best during validation. In the holdout, the simpler airport-only logistic regression caught more onsets and made fewer false alerts. Both models missed most of the observed onsets.
+Of 7,248 scheduled half-hours in 2025/26, 5,145 met the scoring rules. Snow onset occurred in 165 of those cases (3.2%). The boosted trees using both stations won on validation and caught 9 of the 165 holdout onsets. Airport-only logistic regression caught 14 (8.5%) with 23 false alerts. Airport-only boosted trees had the best average precision, which measures how well the forecast scores rank snow onsets across thresholds. [Coverage by winter](astana_winter/results/Astana_Winter_Coverage.csv)
 
 | Candidate | Hits | Misses | False alerts | Average precision |
 | --- | ---: | ---: | ---: | ---: |
@@ -18,19 +28,13 @@ The 2025/26 holdout contained 5,145 eligible half-hours and 165 observed snow on
 
 ## How the benchmark works
 
-An eligible case starts with a UACC report showing no falling precipitation. The label is positive if the airport reports pure falling snow or snow grains exactly 30 minutes later. A missing endpoint, mixed precipitation or an ambiguous weather code leaves the case unscored. The reports identify weather at the airport at two moments. They leave the exact onset time between those moments unknown.
+An eligible case starts with a UACC report showing no falling precipitation. The label is positive if the airport reports pure falling snow or snow grains exactly 30 minutes later. A dry or rain-only endpoint counts as negative. A missing endpoint, mixed precipitation or an ambiguous weather code leaves the case unscored. The reports leave the exact onset time between those moments unknown.
 
-Each winter runs from November through March. Five winters starting in 2018 supplied the training data. The next two supplied validation data. Each candidate chose its threshold on validation data under a budget of two false alerts per calendar week. Those thresholds were fixed before evaluating the final winter. The city station contributed reports up to three hours old. Archive timestamps describe when observations were made. Their arrival times are unknown.
+Each winter runs from November through March. We trained on 2018/19–2022/23, chose alert thresholds on 2023/24–2024/25, and held out 2025/26. The validation rule favored the most hits within a budget of two false alerts per calendar week. We fixed the thresholds before scoring the holdout. The city station contributed reports up to three hours old. The archives record observation times, so the time available to act on a forecast is unknown.
 
 [Study design](astana_winter/protocol/frozen_design.json) · [Validation results](astana_winter/results/validation.json) · [Holdout results](astana_winter/results/test.json) · [Paired city-station comparison](astana_winter/results/paired_city_diagnostics.json)
 
-## Reproduce the scores
-
-From the repository root, use Python 3.12 to recalculate the published holdout scores from the archived predictions. This command runs offline with the standard library.
-
-```bash
-python3.12 tools/verify_results.py
-```
+## Run the tests or rebuild from source
 
 To run the benchmark tests, install the pinned scientific Python packages in a virtual environment.
 
