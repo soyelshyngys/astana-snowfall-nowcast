@@ -1,0 +1,32 @@
+{
+  "logistic": {
+    "positive": 165,
+    "both_caught": 10,
+    "airport_only_caught": 4,
+    "city_augmented_only_caught": 3,
+    "both_missed": 148,
+    "change_in_false_alerts": 5,
+    "block_count": 22,
+    "bootstrap_replicates_with_positives": 5000,
+    "recall_delta_percentage_points": -0.6060606060606061,
+    "descriptive_95pct_range_points": [
+      -2.9702970297029703,
+      2.380952380952381
+    ]
+  },
+  "boosting": {
+    "positive": 165,
+    "both_caught": 7,
+    "airport_only_caught": 6,
+    "city_augmented_only_caught": 2,
+    "both_missed": 150,
+    "change_in_false_alerts": 6,
+    "block_count": 22,
+    "bootstrap_replicates_with_positives": 5000,
+    "recall_delta_percentage_points": -2.4242424242424243,
+    "descriptive_95pct_range_points": [
+      -5.238147223955084,
+      0.0
+    ]
+  }
+}

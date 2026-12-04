@@ -1,0 +1,17 @@
+{
+  "task": "Predict first endpoint report of pure falling snow 30 minutes after an exact-time dry observation at UACC.",
+  "clock": "Local November 1 midnight to April 1 midnight exclusive, Asia/Almaty. Grid spaced by 1800 UTC seconds. The future endpoint must remain in the same winter.",
+  "train_winter_start_years": [2018, 2019, 2020, 2021, 2022],
+  "validation_winter_start_years": [2023, 2024],
+  "holdout_winter_start_years": [2025],
+  "eligibility": "Current exact scheduled report is dry. At t+30 min: snow-only positive; dry or rain-only negative. Missing, unknown, mixed or other precipitation target excluded. Transported snow alone does not establish falling precipitation. No repeated alert while current report is wet; one score per dry-to-next-report transition. A later dry gap can create another onset from the same storm.",
+  "sources": "UACC raw METAR; Saryarka city station 0-20000-0-35188. Use only reports with nominal observation times no later than issue. City station source and maximum age 180 min documented. Historical ingest times are unknown. No satellite, warning bulletin, or future airport labels in the features.",
+  "candidate_models": {
+    "seasonal_baseline": "Training monthly positive frequency smoothed by 10 pseudoexamples at training pooled rate.",
+    "logistic": "L2 C=1.0; train-only preprocessing; airport-only and airport+city feature sets.",
+    "hist_gradient_boosting": "max_iter=100, max_leaf_nodes=15, min_samples_leaf=50, learning_rate=0.05, l2_regularization=1.0, early_stopping=false, seed=42; both feature sets."
+  },
+  "operating_point": "2 false alerts per elapsed calendar week in the two validation winter windows combined. This is an experimental assumption, not an airport requirement or a limit imposed on final evaluation. Use unrounded elapsed UTC weeks, one alert per eligible half-hour. Unverified target rows excluded from alert quality metrics. For each candidate maximize hits within validation budget, then minimize false alerts, then use highest threshold. Include never-alert threshold. Indivisible ties.",
+  "model_choice": "Best validation hits, then fewest false alarms, then fewer sources/simpler model on tie. Fixed thresholds and model checkpoint before independent final evaluation. No test-driven retraining. Report held-out ablations, precision, recall, AP, Brier score, actual false alerts per week, denominators and per-period coverage.",
+  "limitations": "The future forecast is the weather code at the later report instant, not an exact storm start or 30 minutes of guaranteed actionable lead. Reported site, point-scale and season only. Prospective arrival-time scores require a separate run."
+}

@@ -1,0 +1,7 @@
+{
+  "scope": "Supplementary analysis of previously frozen predictions. Never used for candidate selection.",
+  "pairs": ["airport+city vs airport-only logistic regression", "airport+city vs airport-only histogram gradient boosting"],
+  "event_counts": "For true onsets, count caught by both, by airport only, by city-augmented only and by neither. Report difference in realized false alerts as well.",
+  "uncertainty": "Paired percentile bootstrap (5000 replicates, seed 42) of contiguous seven-day blocks starting at the local winter boundary, with the final short block included. Resample whole time blocks, keeping both model predictions for a row together. Estimate recall difference at the prespecified frozen thresholds. Interpret as within-winter descriptive uncertainty; it does not measure variation between independent winters.",
+  "uses_holdout": "Only after validation-selected checkpoint and thresholds are frozen."
+}

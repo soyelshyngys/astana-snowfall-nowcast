@@ -1,0 +1,19 @@
+{
+  "protocol_sha256": "6a954e5527acecabe7d8aef979826caf8fb27b03a4d5e1142ad170d93227b63d",
+  "development_slots_checked": 50834,
+  "validation": {
+    "eligible": 10601,
+    "calendar_weeks": 43.291666666666664,
+    "sample_forecasts_replayed_per_model": 110,
+    "verified_scorecards": 5,
+    "selected_model": "boosting_airport_city"
+  },
+  "test_slots_checked": 7248,
+  "test": {
+    "eligible": 5145,
+    "calendar_weeks": 21.571428571428573,
+    "sample_forecasts_replayed_per_model": 54,
+    "verified_scorecards": 5,
+    "selected_model": "boosting_airport_city"
+  }
+}

@@ -1,0 +1,380 @@
+{
+  "station_registry_crosscheck": {
+    "wigos_id": "0-20000-0-35188",
+    "wmo_number": "35188",
+    "name": "Nur-Sultan",
+    "longitude": 71.394039,
+    "latitude": 51.170314,
+    "wmo": {
+      "url": "https://oscar.wmo.int/surface/rest/api/search/station?wigosId=0-20000-0-35188",
+      "bytes": 965,
+      "sha256": "f27b48d716ed4db8f79e60292075146cc71f6b54bd95d476e5b78fce4dc1c4b8"
+    },
+    "kazhydromet": {
+      "url": "https://wis2box.kazhydromet.kz/oapi/collections/stations/items/0-20000-0-35188?f=json",
+      "bytes": 1507,
+      "sha256": "3530290885216c728f4e0daafa7ddac3e2968e837491648e6db02f594ce983a4"
+    }
+  },
+  "report_count": 8402,
+  "winters": [
+    {
+      "winter_start_year": 2018,
+      "start_including_buffer_utc": "2018-10-30T18:00:00Z",
+      "winter_start_utc": "2018-10-31T18:00:00Z",
+      "end_exclusive_utc": "2019-03-31T18:00:00Z",
+      "reports": 1051,
+      "winter_reports": 1045,
+      "rows_with_field": {
+        "temperature_c": 1010,
+        "dewpoint_c": 1041,
+        "wind_speed_m_s": 967,
+        "wind_direction_deg": 967,
+        "sea_level_pressure_hpa": 1050,
+        "visibility_m": 482
+      },
+      "sources": {
+        "NOAA_ISD_FM12": 1051
+      }
+    },
+    {
+      "winter_start_year": 2019,
+      "start_including_buffer_utc": "2019-10-30T18:00:00Z",
+      "winter_start_utc": "2019-10-31T18:00:00Z",
+      "end_exclusive_utc": "2020-03-31T18:00:00Z",
+      "reports": 1042,
+      "winter_reports": 1034,
+      "rows_with_field": {
+        "temperature_c": 1010,
+        "dewpoint_c": 1039,
+        "wind_speed_m_s": 991,
+        "wind_direction_deg": 991,
+        "sea_level_pressure_hpa": 1039,
+        "visibility_m": 460
+      },
+      "sources": {
+        "NOAA_ISD_FM12": 1042
+      }
+    },
+    {
+      "winter_start_year": 2020,
+      "start_including_buffer_utc": "2020-10-30T18:00:00Z",
+      "winter_start_utc": "2020-10-31T18:00:00Z",
+      "end_exclusive_utc": "2021-03-31T18:00:00Z",
+      "reports": 1000,
+      "winter_reports": 992,
+      "rows_with_field": {
+        "temperature_c": 982,
+        "dewpoint_c": 992,
+        "sea_level_pressure_hpa": 999,
+        "visibility_m": 447,
+        "wind_speed_m_s": 927,
+        "wind_direction_deg": 927
+      },
+      "sources": {
+        "NOAA_ISD_FM12": 1000
+      }
+    },
+    {
+      "winter_start_year": 2021,
+      "start_including_buffer_utc": "2021-10-30T18:00:00Z",
+      "winter_start_utc": "2021-10-31T18:00:00Z",
+      "end_exclusive_utc": "2022-03-31T18:00:00Z",
+      "reports": 1035,
+      "winter_reports": 1029,
+      "rows_with_field": {
+        "temperature_c": 980,
+        "dewpoint_c": 999,
+        "wind_speed_m_s": 941,
+        "wind_direction_deg": 936,
+        "sea_level_pressure_hpa": 1032,
+        "visibility_m": 454
+      },
+      "sources": {
+        "NOAA_ISD_FM12": 1035
+      }
+    },
+    {
+      "winter_start_year": 2022,
+      "start_including_buffer_utc": "2022-10-30T18:00:00Z",
+      "winter_start_utc": "2022-10-31T18:00:00Z",
+      "end_exclusive_utc": "2023-03-31T18:00:00Z",
+      "reports": 1055,
+      "winter_reports": 1049,
+      "rows_with_field": {
+        "temperature_c": 1036,
+        "dewpoint_c": 1025,
+        "wind_speed_m_s": 1055,
+        "wind_direction_deg": 947,
+        "sea_level_pressure_hpa": 1052,
+        "visibility_m": 477
+      },
+      "sources": {
+        "NOAA_ISD_FM12": 1055
+      }
+    },
+    {
+      "winter_start_year": 2023,
+      "start_including_buffer_utc": "2023-10-30T18:00:00Z",
+      "winter_start_utc": "2023-10-31T18:00:00Z",
+      "end_exclusive_utc": "2024-03-31T19:00:00Z",
+      "reports": 1016,
+      "winter_reports": 1010,
+      "rows_with_field": {
+        "temperature_c": 992,
+        "dewpoint_c": 1013,
+        "wind_speed_m_s": 1016,
+        "wind_direction_deg": 932,
+        "sea_level_pressure_hpa": 1012,
+        "visibility_m": 464
+      },
+      "sources": {
+        "NOAA_ISD_FM12": 1016
+      }
+    },
+    {
+      "winter_start_year": 2024,
+      "start_including_buffer_utc": "2024-10-30T19:00:00Z",
+      "winter_start_utc": "2024-10-31T19:00:00Z",
+      "end_exclusive_utc": "2025-03-31T19:00:00Z",
+      "reports": 987,
+      "winter_reports": 981,
+      "rows_with_field": {
+        "temperature_c": 971,
+        "dewpoint_c": 983,
+        "wind_speed_m_s": 987,
+        "sea_level_pressure_hpa": 987,
+        "wind_direction_deg": 893,
+        "visibility_m": 453
+      },
+      "sources": {
+        "NOAA_ISD_FM12": 987
+      }
+    },
+    {
+      "winter_start_year": 2025,
+      "start_including_buffer_utc": "2025-10-30T19:00:00Z",
+      "winter_start_utc": "2025-10-31T19:00:00Z",
+      "end_exclusive_utc": "2026-03-31T19:00:00Z",
+      "reports": 1216,
+      "winter_reports": 1208,
+      "rows_with_field": {
+        "temperature_c": 1216,
+        "dewpoint_c": 1216,
+        "sea_level_pressure_hpa": 1216,
+        "wind_direction_deg": 1213,
+        "wind_speed_m_s": 1216,
+        "visibility_m": 557
+      },
+      "sources": {
+        "OGIMET_AAXX": 1216
+      }
+    }
+  ],
+  "source_files": [
+    {
+      "url": "https://noaa-global-hourly-pds.s3.amazonaws.com/2018/35188099999.csv",
+      "bytes": 7805982,
+      "sha256": "1d3c42c99b92d85b2c31790ad7de5ff01ced5d3cbb4c2a0332092a900030accc"
+    },
+    {
+      "url": "https://noaa-global-hourly-pds.s3.amazonaws.com/2019/35188099999.csv",
+      "bytes": 7792372,
+      "sha256": "a435220979e98762c3fab7e5d62215d8bd813a9bbe640e98a4daa01c827763c1"
+    },
+    {
+      "url": "https://noaa-global-hourly-pds.s3.amazonaws.com/2020/35188099999.csv",
+      "bytes": 7787463,
+      "sha256": "b4bb09a01cb47aa1ce09452f6f9e89fd27d0367d24b06a982e648ab6f5e98565"
+    },
+    {
+      "url": "https://noaa-global-hourly-pds.s3.amazonaws.com/2021/35188099999.csv",
+      "bytes": 7704386,
+      "sha256": "6a857794d360533c727d5698e07ab90b3506f31dc32dfe4ca6ffe160182c7839"
+    },
+    {
+      "url": "https://noaa-global-hourly-pds.s3.amazonaws.com/2022/35188099999.csv",
+      "bytes": 7827505,
+      "sha256": "cbfe21da2a5fd74b54a70fc9324deff795a4388a74ebcf1830f80dfd2356bcc2"
+    },
+    {
+      "url": "https://noaa-global-hourly-pds.s3.amazonaws.com/2023/35188099999.csv",
+      "bytes": 7826896,
+      "sha256": "7881941b27bdd5ceeb88e7d54496cc72442736caaed93456f8ef2ca31548b43b"
+    },
+    {
+      "url": "https://noaa-global-hourly-pds.s3.amazonaws.com/2024/35188099999.csv",
+      "bytes": 7976889,
+      "sha256": "4edae0e4af4d190cbb07845e797c28026a01a0ec9529a9828ebdb93288339590"
+    },
+    {
+      "url": "https://noaa-global-hourly-pds.s3.amazonaws.com/2025/35188099999.csv",
+      "bytes": 5222218,
+      "sha256": "3b564dbd960452f9825b89462c3b3ed2103f45c1e0f43375c1b7b3fa88f7cfb1"
+    },
+    {
+      "url": "https://www.ogimet.com/cgi-bin/getsynop?begin=202510300000&end=202510312359&block=35188",
+      "bytes": 1530,
+      "sha256": "74b8b966190cd7aece174f40de19dc0f6776d7a2ca8baee97ef7a9984fad9b44",
+      "distinct_timestamps": 16
+    },
+    {
+      "url": "https://www.ogimet.com/cgi-bin/getsynop?begin=202511010000&end=202511302359&block=35188",
+      "bytes": 23821,
+      "sha256": "374289807a50e41c74293cc3b01452d8d251bf2471df862b85dc224c8ad34a8e",
+      "distinct_timestamps": 240
+    },
+    {
+      "url": "https://www.ogimet.com/cgi-bin/getsynop?begin=202512010000&end=202512312359&block=35188",
+      "bytes": 24994,
+      "sha256": "ac4214f73c50efa7494de572ff936a9c9f4e3d837c231f80e40bc0fd5f8ea341",
+      "distinct_timestamps": 248
+    },
+    {
+      "url": "https://www.ogimet.com/cgi-bin/getsynop?begin=202601010000&end=202601312359&block=35188",
+      "bytes": 24525,
+      "sha256": "ca10be30718762495b4bfa64513a3725df0de190483317736960d4d411c1176b",
+      "distinct_timestamps": 248
+    },
+    {
+      "url": "https://www.ogimet.com/cgi-bin/getsynop?begin=202602010000&end=202602142359&block=35188",
+      "bytes": 11009,
+      "sha256": "c693496b0c3b0f3eacbc9511fd386bef4b0b2f46213414bb662efd151b03f82e",
+      "distinct_timestamps": 112
+    },
+    {
+      "url": "https://www.ogimet.com/cgi-bin/getsynop?begin=202602150000&end=202602282359&block=35188",
+      "bytes": 10997,
+      "sha256": "425648aee6bec131d01cb44f240ec156bd528658b85d8abce54214f4537743ce",
+      "distinct_timestamps": 112
+    },
+    {
+      "url": "https://www.ogimet.com/cgi-bin/getsynop?begin=202603010000&end=202603312359&block=35188",
+      "bytes": 24462,
+      "sha256": "c2ed4b543d267d41f3d4aa51cc52c20743f7666d3637d7b260e8361294d9b3ca",
+      "distinct_timestamps": 248
+    }
+  ],
+  "cross_archive_development_check": {
+    "interval_utc": [
+      "202501010000",
+      "202501142359"
+    ],
+    "noaa_reports": 94,
+    "ogimet_reports": 112,
+    "matched_report_times": 94,
+    "noaa_only_report_times": 0,
+    "ogimet_only_report_times": 18,
+    "archive_cadence": {
+      "NOAA_ISD_FM12": {
+        "counts_by_utc_hour": {
+          "0": 14,
+          "3": 6,
+          "6": 14,
+          "9": 14,
+          "12": 14,
+          "15": 6,
+          "18": 14,
+          "21": 12
+        },
+        "consecutive_report_intervals_hours": {
+          "3": 75,
+          "6": 18
+        },
+        "all_reports_with_field": {
+          "temperature_c": 94,
+          "dewpoint_c": 94,
+          "wind_speed_m_s": 94,
+          "wind_direction_deg": 89,
+          "sea_level_pressure_hpa": 94,
+          "visibility_m": 36
+        }
+      },
+      "OGIMET_AAXX": {
+        "counts_by_utc_hour": {
+          "0": 14,
+          "3": 14,
+          "6": 14,
+          "9": 14,
+          "12": 14,
+          "15": 14,
+          "18": 14,
+          "21": 14
+        },
+        "consecutive_report_intervals_hours": {
+          "3": 111
+        },
+        "all_reports_with_field": {
+          "temperature_c": 112,
+          "dewpoint_c": 112,
+          "sea_level_pressure_hpa": 112,
+          "wind_direction_deg": 112,
+          "wind_speed_m_s": 112,
+          "visibility_m": 44
+        }
+      }
+    },
+    "ogimet_only_direction_on_joint_calm_reports": 5,
+    "measurements": {
+      "temperature_c": {
+        "both_present": 94,
+        "exact_matches": 94,
+        "max_absolute_difference": 0.0,
+        "noaa_only": 0,
+        "ogimet_only": 0
+      },
+      "dewpoint_c": {
+        "both_present": 94,
+        "exact_matches": 94,
+        "max_absolute_difference": 0.0,
+        "noaa_only": 0,
+        "ogimet_only": 0
+      },
+      "wind_speed_m_s": {
+        "both_present": 94,
+        "exact_matches": 94,
+        "max_absolute_difference": 0.0,
+        "noaa_only": 0,
+        "ogimet_only": 0
+      },
+      "wind_direction_deg": {
+        "both_present": 89,
+        "exact_matches": 89,
+        "max_absolute_difference": 0.0,
+        "noaa_only": 0,
+        "ogimet_only": 5
+      },
+      "visibility_m": {
+        "both_present": 36,
+        "exact_matches": 36,
+        "max_absolute_difference": 0.0,
+        "noaa_only": 0,
+        "ogimet_only": 0
+      },
+      "sea_level_pressure_hpa": {
+        "both_present": 94,
+        "exact_matches": 94,
+        "max_absolute_difference": 0.0,
+        "noaa_only": 0,
+        "ogimet_only": 0
+      }
+    },
+    "source": {
+      "url": "https://www.ogimet.com/cgi-bin/getsynop?begin=202501010000&end=202501142359&block=35188",
+      "bytes": 11144,
+      "sha256": "c8f9aa3780d8f3ddf1a84cced5e5d9ffaaa4b11fcef55bc5c6ba18b05f1091be",
+      "distinct_timestamps": 112
+    }
+  },
+  "source_selection": "Seven winters use NOAA ISD FM-12 with original REM starting SYN + 3 digit length + 35188. File 35188099999 also contains airport reports, which are excluded. Winter 2025/26 uses OGIMET archives of original AAXX telegrams with WMO 35188 repeated in CSV metadata and the telegram. Crosscheck compares the same station and observation time for two development weeks.",
+  "observations": "Each archive timestamp is an observation time. Actual publication and ingestion times are unknown. Wind and visibility are attached to the original report time. Input coverage does not imply availability at live prediction time.",
+  "noaa_quality": "Only non-sentinel numerical values with ISD quality flag 1 or 5.",
+  "ogimet_quality": "Decode section 1 of WMO FM-12 AAXX. Require consistent station and day/hour. Retain well-formed numeric values by group and unit. Open-ended visibility codes (00, 89, 90, 99), invalid and missing groups stay blank. Raw telegrams do not carry NOAA field-level QC flags.",
+  "public_documentation": [
+    "https://www.ncei.noaa.gov/pub/data/noaa/isd-format-document.pdf",
+    "https://www.ogimet.com/getsynop_help.phtml.en",
+    "https://www.ogimet.com/license.phtml",
+    "https://mgm.gov.tr/FILES/resmi-istatistikler/WMO_NO_306.pdf"
+  ],
+  "sha256_city_reports_csv_gz": "6476649e8ce934c52244fd358652885de7bc87fb7836b316608a070de7629639"
+}
