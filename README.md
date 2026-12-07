@@ -14,9 +14,9 @@ python3.12 tools/verify_results.py --issue 2025-12-15T20:00:00+05:00
 
 On the 2025/26 holdout, adding the city station changed boosted trees from **13 to 9** onsets caught and **25 to 31** false alerts. For logistic regression, it changed **14 to 13** onsets caught and **23 to 28** false alerts. Airport-only logistic regression caught **14 of 165** onsets. Of its **37** alerts, **14** were followed by a snow report.
 
-![Snowfall onsets at Astana Airport by month in 2025/26. Of 165 dry-to-snow transitions, both models caught 2, airport-only logistic regression alone caught 12, boosted trees using both stations alone caught 7, and both missed 144.](docs/figures/holdout.png)
+Airport-only logistic regression and the two-station boosted trees both missed **144 of 165 onsets**. Both alerted on 2 onsets. The logistic model was the only one to alert on 12, and the boosted model was the only one to alert on 7.
 
-December had 60 observed onsets. Both models missed 47 of them. A single storm can produce several dry-to-snow transitions, so these counts describe changes between successive airport reports.
+In December, both models missed 47 of 60 onsets. These counts describe changes between successive airport reports. One storm can produce several dry-to-snow transitions.
 
 | Model | Onsets caught | Onsets missed | False alerts | Average precision |
 | --- | ---: | ---: | ---: | ---: |
@@ -50,8 +50,6 @@ source .venv/bin/activate
 python -m pip install -r astana_winter/requirements.txt
 python -m unittest discover -s astana_winter/tests -v
 ```
-
-The figure is drawn from the archived predictions. To regenerate it, install Matplotlib in the same environment and run `python tools/plot_holdout.py`.
 
 <details>
 <summary>Rebuild from the source archives</summary>
