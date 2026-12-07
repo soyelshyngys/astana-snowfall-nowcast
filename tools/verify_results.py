@@ -74,10 +74,12 @@ def offset_timestamp(value):
 def show_case(row, thresholds):
     issue = datetime.fromisoformat(row["issue_time_local"])
     print(f"\nArchived UACC issue: {issue.isoformat()}")
-    for name in ("boosting_airport_city", "logistic_airport"):
+    for name in thresholds:
         score = float(row[f"probability_{name}"])
         decision = "alert" if binary(row[f"alert_{name}"], "alert") else "no alert"
-        print(f"  {name}: {score:.2%} (cutoff {thresholds[name]:.2%}) -> {decision}")
+        threshold = thresholds[name]
+        rule = f"cutoff {threshold:.2%}" if threshold <= 1 else "alerts disabled"
+        print(f"  {name}: {score:.2%} ({rule}) -> {decision}")
     target = (issue.astimezone(UTC) + HALF_HOUR).astimezone(LOCAL)
     label = "snowfall onset" if binary(row["snow_onset"], "snow_onset") else "no snowfall onset"
     print(f"  Observed endpoint: {target.isoformat()} | {label}")
@@ -161,7 +163,7 @@ def verify(case_time=None):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--issue", type=offset_timestamp,
-                        help="Show the city-augmented boosted trees and airport logistic regression scores for this issue.")
+                        help="Show all frozen models' scores and alert decisions for this issue.")
     args = parser.parse_args()
     try:
         verify(args.issue)
